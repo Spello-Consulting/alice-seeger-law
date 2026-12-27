@@ -30,7 +30,7 @@ Reviewed by: ____________________  Date: ____________
 |---|---|---|---|
 | ☐ | Every page, footer | A notice that the site is not legal advice, that contact does not create an attorney-client relationship, and not to send confidential details yet | The old site had no disclaimer. Please check it against Oregon State Bar rules. |
 | ☐ | Home, Why plan | An interactive "who inherits without a will" tool, citing ORS 112.025 to 112.055 | Built from your intestacy page and compared with the statute online. Please try each combination. |
-| ☐ | Estate planning, wills | A description of what a will does | The old Wills page was missing from the download. |
+| ☐ | Estate planning, wills | A description of what a will does | Covers the same points as the old Wills page (choosing who manages things and who receives what), and adds naming a guardian for young children. |
 | ☐ | Estate planning, healthcare | One sentence describing a power of attorney | The old site listed the service without describing it. |
 | ☐ | Small business | Short descriptions of each service, and "family succession" as a heading | The old site listed only the service names. |
 | ☐ | Home, Pricing | "You get a written statement of what I'll charge before any work begins" | Your site says we sign a statement if the client proceeds. Please confirm the timing. |
