@@ -13,11 +13,23 @@ if git ls-remote --exit-code --heads origin live >/dev/null; then
 fi
 main=$(git rev-parse origin/main)
 
+# The website from an older version, with today's publishing setup, so an undo never brings back old settings.
+website() { # <version>
+  local setup=(.github site/upload.py) index
+  index=$(mktemp -d)/index
+  GIT_INDEX_FILE=$index git read-tree "$1"
+  GIT_INDEX_FILE=$index git rm -rq --cached --ignore-unmatch -- "${setup[@]}"
+  git ls-tree -r "$main" -- "${setup[@]}" | GIT_INDEX_FILE=$index git update-index --index-info
+  GIT_INDEX_FILE=$index git write-tree
+  rm -r "$(dirname "$index")"
+}
+
 release() { # <version> <message>
-  if [ -n "$live" ] && [ "$(git rev-parse "$1^{tree}")" = "$(git rev-parse "$live^{tree}")" ]; then
+  local tree new; tree=$(website "$1")
+  if [ -n "$live" ] && [ "$tree" = "$(git rev-parse "$live^{tree}")" ]; then
     echo "That version is already live. Nothing to do."; return
   fi
-  new=$(git commit-tree "$1^{tree}" -p "${live:-$main}" -m "$2")
+  new=$(git commit-tree "$tree" -p "${live:-$main}" -m "$2")
   git push -q origin "$new:refs/heads/live"
   echo "Sent to the live branch as ${new:0:7}. GitHub is now uploading it."
 }

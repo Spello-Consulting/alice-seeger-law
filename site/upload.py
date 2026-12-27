@@ -58,7 +58,11 @@ def main():
         upload([(DIST / n, n) for n in order])
         listing.write_text('\n'.join(files) + '\n')
         upload([(listing, MANIFEST)], [f'quote = "-*DELE {esc(n)}"' for n in stale])
-    print(f'Published {len(files)} files, removed {len(stale)}.')
+    # Read the home page back over FTP: the host's security filter blocks automated web requests.
+    back = curl([f'url = "{BASE}index.html"'], capture_output=True)
+    if back.returncode or back.stdout != (DIST / 'index.html').read_text():
+        sys.exit('Uploaded, but the home page on the server does not match what was sent.')
+    print(f'Published {len(files)} files, removed {len(stale)}. Home page on the server matches.')
 
 
 if __name__ == '__main__':
