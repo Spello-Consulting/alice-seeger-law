@@ -10,4 +10,4 @@ Build with `python3 site/build.py` (no dependencies). Output goes to `site/dist/
 - **Publish:** `site/release.sh publish` moves `main` to the `live` branch, which uploads it to InMotion (`.github/workflows/publish.yml`). `site/release.sh undo` goes back one version.
 - **Secrets:** publishing needs `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD` in the repository's Actions secrets. The FTP account's own folder decides where the site goes.
 
-At launch, change `SITE_LIVE` in `publish.yml`, and switch the FTP secrets to an account for `public_html`.
+At launch, change `SITE_LIVE` and `SITE_URL` in `publish.yml`, and switch the FTP secrets to an account for `public_html`.

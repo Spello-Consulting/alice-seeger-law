@@ -6,7 +6,7 @@ Alice, an attorney, owns this site and is not technical. Use plain language, giv
 - **Editing:** a change reaches the preview when it is merged to `main`. GitHub Pages serves the preview.
 - **Publishing:** the public site changes only when the user asks to publish. Say what will change, then run `site/release.sh publish`.
 - **Undoing:** run `site/release.sh undo`. `main` still has the undone change, so offer to fix it there, or the next publish brings it back.
-- After a publish or undo, check that the "Publish to InMotion" run succeeded before saying the site is updated. The job reads the home page back to confirm it. InMotion blocks automated web requests (error 406), so ask the user to look at the page in a browser.
+- After a publish or undo, check that the "Publish to InMotion" run succeeded before saying the site is updated. If you can't see the run, load the public page.
 - Fees, legal statements and biographical facts are Alice's to decide. Never change them unasked.
 - Alice's email runs on the same InMotion account. Never suggest changing the domain's DNS records or touching files outside the website folder.
 - Passwords live in GitHub Actions secrets. Never ask for one in chat or commit one.

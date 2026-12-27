@@ -11,10 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      # Testing in the new-site folder. At launch, set SITE_LIVE to '1'.
+      # Testing in the new-site folder. At launch, set SITE_LIVE to '1' and SITE_URL to https://www.aseegerlaw.com/
       SITE_LIVE: '0'
+      SITE_URL: https://www.aseegerlaw.com/new-site/
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v4
       - run: python3 site/build.py
       - name: Upload
         env:
@@ -22,3 +23,12 @@ jobs:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: python3 site/upload.py
+      - name: Check the website shows the new version
+        run: |
+          for try in 1 2 3; do
+            if curl -fsSL -m 30 -H 'Cache-Control: no-cache' "$SITE_URL?v=$GITHUB_SHA" | cmp -s - site/dist/index.html; then
+              echo "Confirmed: $SITE_URL"; exit 0
+            fi
+            sleep 10
+          done
+          echo "::warning::The upload finished, but $SITE_URL could not be confirmed. Check it in a browser."

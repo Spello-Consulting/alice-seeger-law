@@ -48,7 +48,6 @@ def page(slug, title, desc, body, extra=''):
 <ul><li><a href="tel:+15036992672">(503) 699-2672</a> office</li><li><a href="tel:+15033175023">(503) 317-5023</a> cell</li><li><a href="mailto:alice@aseegerlaw.com">alice@aseegerlaw.com</a></li><li>P.O. Box 573<br>West Linn, OR 97068</li></ul>
 </div>
 <div class="legal">{LEGAL}</div>
-<p><strong>Test publish 1</strong></p>
 </div></footer>
 <script src="assets/site.js"></script>
 </body>
