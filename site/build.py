@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Builds the static site into site/dist. Usage: python3 site/build.py"""
-import json, shutil
+import json, os, shutil
 from pathlib import Path
 import art
 
 HERE = Path(__file__).parent
 OUT = HERE / 'dist'
-PREVIEW = True  # Set to False at launch to let search engines index the site.
+PREVIEW = os.environ.get('SITE_LIVE') != '1'  # Set SITE_LIVE=1 to let search engines index the site.
 
 NAV = [('estate-planning', 'Estate planning'), ('small-business', 'Small business'), ('parents', 'For parents'),
        ('why-plan', 'Why plan'), ('pricing', 'Pricing'), ('first-meeting', 'First meeting'), ('about', 'About')]

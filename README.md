@@ -4,6 +4,10 @@
 - `REVIEW-FOR-ALICE.md`: factual changes for Alice to check before launch.
 - `source-site/`: a copy of the old site, for reference.
 
-Build with `python3 site/build.py` (no dependencies). Output goes to `site/dist/`; publish it by committing those files to the root of the `gh-pages` branch.
+Build with `python3 site/build.py` (no dependencies). Output goes to `site/dist/`.
 
-At launch, set `PREVIEW = False` in `site/build.py` so search engines can index the site.
+- **Preview:** every push to `main` updates the GitHub Pages preview (`.github/workflows/preview.yml`).
+- **Publish:** `site/release.sh publish` moves `main` to the `live` branch, which uploads it to InMotion (`.github/workflows/publish.yml`). `site/release.sh undo` goes back one version.
+- **Secrets:** publishing needs `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD` in the repository's Actions secrets. The FTP account's own folder decides where the site goes.
+
+At launch, change `SITE_LIVE` and `SITE_URL` in `publish.yml`, and switch the FTP secrets to an account for `public_html`.
