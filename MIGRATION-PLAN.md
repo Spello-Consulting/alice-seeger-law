@@ -53,6 +53,7 @@ Moves with it: all files, history and branches, and the saved FTP secrets. **Doe
   - GitHub's instructions only cover moving from an organization to *your own* account. If it won't accept Alice's username, transfer it to your personal account first, then from there to Alice.
 - [ ] As Alice: accept using the link in GitHub's email. It **expires after one day**.
 - [ ] As Alice: **Settings > Collaborators**. If your own account isn't listed, add it, then accept the invitation from your account.
+- [ ] As Alice: install the **Claude GitHub App** from https://github.com/apps/claude, for `alice-seeger-law` only. Your Claude sessions may need it to update the repository, and Alice's project will.
 - [ ] Never create another repository called `alice-seeger-law` where the old one was. That permanently breaks the redirect from the old address.
 
 **Check that it still works**
@@ -60,7 +61,7 @@ Moves with it: all files, history and branches, and the saved FTP secrets. **Doe
 - [ ] **Settings > Pages** shows "Deploy from a branch", `gh-pages`, `/ (root)`. Set it if not.
 - [ ] **Actions** tab: enable workflows if asked, open the latest "Update preview" run and choose **Re-run all jobs**. If the preview address doesn't open, save the Pages setting again.
 - [ ] Open the new preview address.
-- [ ] Start a new Claude session on the repository at its new address, from your own account. Ask it to publish, and check that https://www.aseegerlaw.com/new-site/ still works. This only updates the draft address. If Claude says there is nothing to publish, re-run the latest "Publish to InMotion" run from the Actions tab instead.
+- [ ] Start a new Claude session on the repository at its new address, from your own account. Ask it to publish, and check that https://www.aseegerlaw.com/new-site/ still works. This only updates the draft address. If Claude says there is nothing to publish, re-run the latest "Publish to InMotion" run from the Actions tab instead. If Claude isn't allowed to publish, run `site/release.sh publish` from an up-to-date copy on your own computer.
 
 **What changes for Nick**
 - As a collaborator you can still push changes and update secrets. Only Alice can change visibility, delete or transfer the repository.
@@ -96,7 +97,7 @@ Use **cloud** sessions, not local ones. The work then runs on Anthropic's comput
 
 **Connect GitHub (once, on the computer)**
 - [ ] Alice signs in to https://claude.ai/code and connects Alice's GitHub account.
-- [ ] Install the **Claude GitHub App** on Alice's GitHub account, for `alice-seeger-law` only. Projects need it.
+- [ ] If it asks, confirm that the Claude GitHub App is installed for `alice-seeger-law`. That was done in step 2.
 - [ ] Keep the Default environment. No extra settings are needed.
 
 **Windows**
