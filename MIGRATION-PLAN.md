@@ -1,8 +1,13 @@
 # Migration and launch plan
 
-For Nick, to work through with Alice in person. This repository is public, so don't write passwords, FTP account names or personal details in this file.
+For Nick. This repository is public, so don't write passwords, FTP account names or personal details in this file.
 
-**The order:** 0 prepare, 1 accounts, 2 move the repository, 3 Claude on Alice's devices, 4 go live. Going live doesn't depend on steps 1 to 3, so it can happen earlier if time runs short.
+| When | Step |
+|---|---|
+| **Now, without Alice** | 0 prepare, 1 create Alice's GitHub account, 2 move the repository |
+| **With Alice, in person** | 3 hand over GitHub and set up Claude, 4 go live |
+
+Going live doesn't depend on steps 1 to 3, so it can happen earlier if time runs short.
 
 ## Decide first
 
@@ -16,46 +21,46 @@ For Nick, to work through with Alice in person. This repository is public, so do
 
 Upgrading from Free to Pro later doesn't change any addresses. Don't make the repository private while on Free: the preview would stop working.
 
-**2. Who pays** for Claude Pro, and for GitHub if it isn't Free? Use Alice's own card and email, so that nothing depends on Nick.
+**2. Who pays** for Claude Pro? Use Alice's own card and email, so that nothing depends on Nick. GitHub Free needs no card.
 
 **3. Which review answers must come before launch?** See step 4.
 
-## 0. Before sitting down with Alice (Nick)
+## 0. Prepare (now)
 
-- [ ] Merge this plan, `CLAUDE.md`, `style-guide.md` and `.claude/skills/` into `main`. Alice's Claude only sees what is on `main`.
+- [x] Merge this plan, `CLAUDE.md`, `style-guide.md` and `.claude/skills/` into `main`. Alice's Claude only sees what is on `main`.
+- [ ] Get Alice's OK to create a GitHub account on Alice's behalf, and agree the username.
+- [ ] Ask Alice to answer the review list, starting with the rows in step 4.
 - [ ] Confirm that you can sign in to InMotion cPanel.
 - [ ] Merge or close any unfinished work on other branches.
-- [ ] Ask Alice to have the Windows computer, Android phone, email access and a payment card to hand.
+- [ ] Ask Alice to have the Windows computer, Android phone, email access and a payment card ready for the visit.
 
-## 1. Alice's accounts
+## 1. Create Alice's GitHub account (now)
 
-Alice types all passwords and stores them in Alice's own password manager.
+This is Alice's account from the start. Use it only for setup, and do your own work from your own account.
 
-**Claude**
-- [ ] Sign up at https://claude.ai with an email address Alice will keep.
-- [ ] Upgrade to **Pro**. It includes Claude Code and cloud sessions.
-
-**GitHub**
-- [ ] Sign up at https://github.com/signup. The username becomes part of the preview address: `alice-seeger`, if available, gives `https://alice-seeger.github.io/alice-seeger-law/`.
+- [ ] Sign up at https://github.com/signup on the **Free** plan. Use a spare email address that isn't on another GitHub account, or Alice's own if Alice can send you the emailed code.
+- [ ] The username becomes part of the preview address: `alice-seeger`, if available, gives `https://alice-seeger.github.io/alice-seeger-law/`. Changing it later changes that address.
 - [ ] Verify the email address. The transfer needs it.
-- [ ] Turn on two-factor sign-in, and print or save the recovery codes somewhere other than the phone.
-- [ ] If you chose Pro, upgrade under **Settings > Billing and licensing**.
+- [ ] Turn on two-factor sign-in and keep the recovery codes safe until the handover.
 
-## 2. Move the repository
+Don't create Alice's Claude account this way. Changing the email on a Claude account may not be possible, so Alice signs up in person in step 3.
+
+## 2. Move the repository (now)
 
 Moves with it: all files, history and branches, and the saved FTP secrets. **Doesn't** move: the preview address. The old preview link stops working and isn't redirected.
 
 - [ ] Nick: in the repository, **Settings > General > Danger Zone > Transfer ownership**, and enter Alice's username. Keep the name `alice-seeger-law`.
   - GitHub's instructions only cover moving from an organization to *your own* account. If it won't accept Alice's username, transfer it to your personal account first, then from there to Alice.
-- [ ] Alice: accept using the link in GitHub's email. It **expires after one day**.
-- [ ] Alice: **Settings > Collaborators**. If Nick isn't listed, add Nick, who then accepts the invitation.
+- [ ] As Alice: accept using the link in GitHub's email. It **expires after one day**.
+- [ ] As Alice: **Settings > Collaborators**. If your own account isn't listed, add it, then accept the invitation from your account.
 - [ ] Never create another repository called `alice-seeger-law` where the old one was. That permanently breaks the redirect from the old address.
 
 **Check that it still works**
 - [ ] **Settings > Secrets and variables > Actions** lists `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`.
 - [ ] **Settings > Pages** shows "Deploy from a branch", `gh-pages`, `/ (root)`. Set it if not.
 - [ ] **Actions** tab: enable workflows if asked, open the latest "Update preview" run and choose **Re-run all jobs**. If the preview address doesn't open, save the Pages setting again.
-- [ ] Open the new preview address on the computer and the phone.
+- [ ] Open the new preview address.
+- [ ] Start a new Claude session on the repository at its new address, from your own account. Ask it to publish, and check that https://www.aseegerlaw.com/new-site/ still works. This only updates the draft address. If Claude says there is nothing to publish, re-run the latest "Publish to InMotion" run from the Actions tab instead.
 
 **What changes for Nick**
 - As a collaborator you can still push changes and update secrets. Only Alice can change visibility, delete or transfer the repository.
@@ -65,7 +70,27 @@ Moves with it: all files, history and branches, and the saved FTP secrets. **Doe
 git remote set-url origin https://github.com/ALICE-USERNAME/alice-seeger-law.git
 ```
 
-## 3. Claude Code on Alice's computer and phone
+## 3. Hand over GitHub and set up Claude (with Alice)
+
+Alice types all passwords and stores them in Alice's own password manager.
+
+### Hand over the GitHub account
+
+In GitHub's **Settings**, signed in as Alice:
+
+- [ ] **Emails:** if Alice's own address isn't there yet, add it and verify it. Make it the primary address and remove yours.
+- [ ] **Password and authentication:** Alice sets a new password.
+- [ ] Set up two-factor sign-in on Alice's phone and remove your device.
+- [ ] Generate **new recovery codes**, which cancels the old ones. Keep them somewhere other than the phone.
+- [ ] **Sessions:** sign out every device that isn't Alice's.
+- [ ] Check that Alice can sign out and back in without your help.
+
+### Create the Claude account
+
+- [ ] Sign up at https://claude.ai with an email address Alice will keep.
+- [ ] Upgrade to **Pro**. It includes Claude Code and cloud sessions.
+
+### Claude Code on Alice's computer and phone
 
 Use **cloud** sessions, not local ones. The work then runs on Anthropic's computers, so the same conversations are on both devices and Alice's computer can be off. Unlike Lynn's setup, there should be no tools to install and no copy of the site on the computer.
 
