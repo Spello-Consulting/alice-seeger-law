@@ -99,7 +99,7 @@ Use **cloud** sessions, not local ones. The work then runs on Anthropic's comput
 
 **If the project feels complicated or slow**, use ordinary sessions instead: Code tab, choose Cloud and `alice-seeger-law`, and type. The repository's instructions and skills work the same way. A project also uses up a Pro plan's allowance faster, because its main conversation and each thread all count.
 
-**Good to know:** a Claude project belongs to one person. Nick can't open Alice's, but can see every change on GitHub and work on the site from his own account.
+**Good to know:** a Claude project belongs to one person. Nick can't open Alice's, but can see every change on GitHub and work on the site from a separate account.
 
 ## 4. Go live
 
