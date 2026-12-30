@@ -28,19 +28,19 @@ Upgrading from Free to Pro later doesn't change any addresses. Don't make the re
 ## 0. Prepare (now)
 
 - [x] Merge this plan, `CLAUDE.md`, `style-guide.md` and `.claude/skills/` into `main`. Alice's Claude only sees what is on `main`.
-- [ ] Get Alice's OK to create a GitHub account on Alice's behalf, and agree the username.
+- [x] Get Alice's OK to create a GitHub account on Alice's behalf, and agree the username.
 - [ ] Ask Alice to answer the review list, starting with the rows in step 4.
-- [ ] Confirm that you can sign in to InMotion cPanel.
-- [ ] Merge or close any unfinished work on other branches.
-- [ ] Ask Alice to have the Windows computer, Android phone, email access and a payment card ready for the visit.
+- [x] Confirm that you can sign in to InMotion cPanel.
+- [x] Merge or close any unfinished work on other branches.
+- [x] Ask Alice to have the Windows computer, Android phone, email access and a payment card ready for the visit.
 
 ## 1. Create Alice's GitHub account (now)
 
 This is Alice's account from the start. Use it only for setup, and do your own work from your own account.
 
-- [ ] Sign up at https://github.com/signup on the **Free** plan. Use a spare email address that isn't on another GitHub account, or Alice's own if Alice can send you the emailed code.
-- [ ] The username becomes part of the preview address: `alice-seeger`, if available, gives `https://alice-seeger.github.io/alice-seeger-law/`. Changing it later changes that address.
-- [ ] Verify the email address. The transfer needs it.
+- [x] Sign up at https://github.com/signup on the **Free** plan. Use a spare email address that isn't on another GitHub account, or Alice's own if Alice can send you the emailed code.
+- [x] The username becomes part of the preview address: `alice-seeger`, if available, gives `https://alice-seeger.github.io/alice-seeger-law/`. Changing it later changes that address.
+- [x] Verify the email address. The transfer needs it.
 - [ ] Turn on two-factor sign-in and keep the recovery codes safe until the handover.
 
 Don't create Alice's Claude account this way. Changing the email on a Claude account may not be possible, so Alice signs up in person in step 3.
@@ -49,18 +49,18 @@ Don't create Alice's Claude account this way. Changing the email on a Claude acc
 
 Moves with it: all files, history and branches, and the saved FTP secrets. **Doesn't** move: the preview address. The old preview link stops working and isn't redirected.
 
-- [ ] Nick: in the repository, **Settings > General > Danger Zone > Transfer ownership**, and enter Alice's username. Keep the name `alice-seeger-law`.
+- [x] Nick: in the repository, **Settings > General > Danger Zone > Transfer ownership**, and enter Alice's username. Keep the name `alice-seeger-law`.
   - GitHub's instructions only cover moving from an organization to *your own* account. If it won't accept Alice's username, transfer it to your personal account first, then from there to Alice.
-- [ ] As Alice: accept using the link in GitHub's email. It **expires after one day**.
-- [ ] As Alice: **Settings > Collaborators**. If your own account isn't listed, add it, then accept the invitation from your account.
+- [x] As Alice: accept using the link in GitHub's email. It **expires after one day**.
+- [x] As Alice: **Settings > Collaborators**. If your own account isn't listed, add it, then accept the invitation from your account.
 - [ ] As Alice: install the **Claude GitHub App** from https://github.com/apps/claude, for `alice-seeger-law` only. Your Claude sessions may need it to update the repository, and Alice's project will.
 - [ ] Never create another repository called `alice-seeger-law` where the old one was. That permanently breaks the redirect from the old address.
 
 **Check that it still works**
-- [ ] **Settings > Secrets and variables > Actions** lists `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`.
-- [ ] **Settings > Pages** shows "Deploy from a branch", `gh-pages`, `/ (root)`. Set it if not.
-- [ ] **Actions** tab: enable workflows if asked, open the latest "Update preview" run and choose **Re-run all jobs**. If the preview address doesn't open, save the Pages setting again.
-- [ ] Open the new preview address.
+- [x] **Settings > Secrets and variables > Actions** lists `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`.
+- [x] **Settings > Pages** shows "Deploy from a branch", `gh-pages`, `/ (root)`. Set it if not.
+- [x] **Actions** tab: enable workflows if asked, open the latest "Update preview" run and choose **Re-run all jobs**. If the preview address doesn't open, save the Pages setting again.
+- [x] Open the new preview address.
 - [ ] Start a new Claude session on the repository at its new address, from your own account. Ask it to publish, and check that https://www.aseegerlaw.com/new-site/ still works. This only updates the draft address. If Claude says there is nothing to publish, re-run the latest "Publish to InMotion" run from the Actions tab instead. If Claude isn't allowed to publish, run `site/release.sh publish` from an up-to-date copy on your own computer.
 
 **What changes for Nick**
